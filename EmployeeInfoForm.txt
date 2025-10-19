@@ -1,0 +1,69 @@
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class EmployeeInfoForm extends Frame implements ActionListener {
+
+    Label nameLabel, idLabel, deptLabel;
+    TextField nameField, idField, deptField;
+    Button submitButton;
+    TextArea displayArea;
+
+    public EmployeeInfoForm() {
+        setTitle("Employee Information Form");
+        setSize(400, 300);
+        setLayout(new FlowLayout()); 
+
+        nameLabel = new Label("Name:");
+        nameField = new TextField(20);
+
+        idLabel = new Label("Employee ID:");
+        idField = new TextField(20);
+
+        deptLabel = new Label("Department:");
+        deptField = new TextField(20);
+
+        submitButton = new Button("Submit");
+        displayArea = new TextArea(5, 30);
+        displayArea.setEditable(false); 
+
+        add(nameLabel);
+        add(nameField);
+        add(idLabel);
+        add(idField);
+        add(deptLabel);
+        add(deptField);
+        add(submitButton);
+        add(displayArea);
+
+        submitButton.addActionListener(this);
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                System.exit(0);
+            }
+        });
+
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == submitButton) {
+            String name = nameField.getText();
+            String id = idField.getText();
+            String department = deptField.getText();
+
+            String employeeDetails = "Employee Details:\n" +
+                                     "Name: " + name + "\n" +
+                                     "Employee ID: " + id + "\n" +
+                                     "Department: " + department;
+
+            displayArea.setText(employeeDetails);
+        }
+    }
+
+    public static void main(String[] args) {
+        new EmployeeInfoForm();
+    }
+}
